@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剧本研判系统</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/report.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+      <div class="sidebar-header">
+        <h1>剧本研判系统</h1>
+        <span class="version">v1.0</span>
+      </div>
+      <ul id="nav-list"></ul>
+      <div class="sidebar-footer">
+        <span id="model-badge">DeepSeek V4 Pro</span>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main id="main">
+      <!-- Loading overlay -->
+      <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p id="loader-text">加载中...</p>
+      </div>
+
+      <!-- Module 1: Dashboard -->
+      <section id="page-dashboard" data-module="dashboard" class="page hidden">
+        <div class="page-header">
+          <h2>项目列表</h2>
+          <a href="#/submit" class="btn btn-primary" onclick="Router.navigate('/submit')">+ 提交剧本</a>
+        </div>
+        <div id="project-list" class="project-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p>暂无项目，点击上方按钮提交第一个剧本</p>
+        </div>
+      </section>
+
+      <!-- Module 2: Submit -->
+      <section id="page-submit" data-module="submit" class="page hidden">
+        <div class="page-header">
+          <h2>提交剧本</h2>
+        </div>
+        <div id="submit-area"></div>
+      </section>
+
+      <!-- Module 3: Report -->
+      <section id="page-report" data-module="report" class="page hidden">
+        <div class="page-header">
+          <button class="btn btn-ghost" onclick="history.back()">← 返回</button>
+          <h2 id="report-title">评估报告</h2>
+          <div class="report-header-actions" id="report-header-actions"></div>
+        </div>
+        <div id="report-content"></div>
+      </section>
+
+      <!-- Module 4: Samples -->
+      <section id="page-samples" data-module="samples" class="page hidden">
+        <div class="page-header">
+          <h2>样本库</h2>
+          <div class="header-actions">
+            <button class="btn btn-outline" onclick="SamplesPage.exportSamples()">导出 JSON</button>
+            <button class="btn btn-outline" onclick="SamplesPage.importSamples()">导入 JSON</button>
+          </div>
+        </div>
+        <div id="samples-list"></div>
+      </section>
+
+      <!-- Module 5: Rules -->
+      <section id="page-rules" data-module="rules" class="page hidden">
+        <div class="page-header">
+          <h2>规则库</h2>
+          <button class="btn btn-outline" onclick="RulesPage.reloadRules()">重新加载</button>
+        </div>
+        <div id="rules-content"></div>
+      </section>
+
+      <!-- Module 6: Settings -->
+      <section id="page-settings" data-module="settings" class="page hidden">
+        <div class="page-header">
+          <h2>设置</h2>
+        </div>
+        <div id="settings-content"></div>
+      </section>
+
+      <!-- Error state -->
+      <section id="page-error" data-module="error" class="page hidden">
+        <div class="error-state">
+          <h3>加载失败</h3>
+          <p id="error-message"></p>
+          <button class="btn btn-primary" onclick="location.reload()">重试</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="/js/state.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/components/toast.js"></script>
+  <script src="/js/components/loader.js"></script>
+  <script src="/js/components/modal.js"></script>
+  <script src="/js/pages/dashboard.js"></script>
+  <script src="/js/pages/submit.js"></script>
+  <script src="/js/pages/report.js"></script>
+  <script src="/js/pages/samples.js"></script>
+  <script src="/js/pages/rules.js"></script>
+  <script src="/js/pages/settings.js"></script>
+  <script src="/js/router.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

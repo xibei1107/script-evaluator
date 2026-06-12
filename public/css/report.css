@@ -1,0 +1,221 @@
+/* Report Page - Core layout */
+.report-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  min-height: calc(100vh - 120px);
+}
+
+.report-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.report-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Score Overview Card */
+.score-overview {
+  text-align: center;
+  padding: 24px;
+}
+.score-overview .big-score {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+}
+.score-overview .big-score.high { color: var(--green); }
+.score-overview .big-score.medium { color: var(--yellow); }
+.score-overview .big-score.low { color: var(--red); }
+.score-overview .score-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* Dimension Scores */
+.dimension-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dim-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+.dim-item .dim-label {
+  flex: 1;
+  color: var(--text-secondary);
+}
+.dim-item .dim-score {
+  font-weight: 700;
+  font-size: 16px;
+}
+.dim-item .dim-score.high { color: var(--green); }
+.dim-item .dim-score.medium { color: var(--yellow); }
+.dim-item .dim-score.low { color: var(--red); }
+
+/* Conclusion Badge */
+.conclusion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.conclusion-badge.recommend { background: var(--green-light); color: var(--green); }
+.conclusion-badge.revise_resubmit { background: var(--yellow-light); color: var(--yellow); }
+.conclusion-badge.not_recommend { background: var(--red-light); color: var(--red); }
+
+/* Report Header */
+.report-header-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* Findings Section */
+.findings-section {
+  margin-bottom: 16px;
+}
+.findings-section h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.findings-section h3 .count {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.findings-section.red h3 { color: var(--red); }
+.findings-section.red h3 .count { background: var(--red-light); }
+.findings-section.yellow h3 { color: var(--yellow); }
+.findings-section.yellow h3 .count { background: var(--yellow-light); }
+.findings-section.green h3 { color: var(--green); }
+.findings-section.green h3 .count { background: var(--green-light); }
+
+/* Finding Card */
+.finding-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 8px;
+}
+.finding-card.red { border-left: 3px solid var(--red); }
+.finding-card.yellow { border-left: 3px solid var(--yellow); }
+.finding-card.green { border-left: 3px solid var(--green); }
+
+.finding-card .finding-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.finding-card .finding-category {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+.finding-card .finding-excerpt {
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 8px 0;
+  border-left: 2px solid var(--border);
+  font-style: italic;
+}
+.finding-card .finding-reason {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin: 8px 0;
+}
+.finding-card .finding-suggestion {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 8px 0;
+}
+.finding-card .finding-example {
+  background: var(--accent-light);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+/* Summary section */
+.summary-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.summary-section h3 { margin-bottom: 12px; }
+.summary-section .summary-text { color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .report-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SSE Progress */
+.eval-progress {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-top: 20px;
+}
+.eval-progress h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+.eval-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eval-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.eval-step.running {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+.eval-step.done {
+  color: var(--green);
+}
+.eval-step .step-icon {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
